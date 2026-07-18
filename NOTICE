@@ -1,0 +1,12 @@
+Codex CLI Termux Simplified Chinese build
+
+This is an unofficial community build derived from OpenAI Codex and the
+DioNanos/codex-termux Android Termux port. It contains Simplified Chinese
+display-string changes and an Android ARM64 executable.
+
+OpenAI Codex: https://github.com/openai/codex
+Termux port: https://github.com/DioNanos/codex-termux
+
+This package is not an official release of or affiliated with OpenAI or
+DioNanos. OpenAI, Codex, and related names may be trademarks of their
+respective owners.
