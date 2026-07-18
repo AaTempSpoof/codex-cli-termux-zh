@@ -64,7 +64,7 @@ case "$TERMUX_PREFIX" in
     ;;
 esac
 
-for required_command in curl tar sha256sum mktemp; do
+for required_command in curl tar sha256sum mktemp readlink; do
   if ! command -v "$required_command" >/dev/null 2>&1; then
     echo "错误：缺少 $required_command，请先执行 pkg install curl coreutils tar -y。" >&2
     exit 1

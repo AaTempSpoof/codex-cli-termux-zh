@@ -1,7 +1,19 @@
 #!/usr/bin/env sh
 set -eu
 
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+resolve_script_dir() {
+  script_path=$1
+  while [ -L "$script_path" ]; do
+    link_target=$(readlink "$script_path")
+    case "$link_target" in
+      /*) script_path=$link_target ;;
+      *) script_path=$(dirname -- "$script_path")/$link_target ;;
+    esac
+  done
+  CDPATH= cd -- "$(dirname -- "$script_path")" && pwd
+}
+
+SCRIPT_DIR=$(resolve_script_dir "$0")
 PACKAGE_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 TERMUX_PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 
