@@ -44,9 +44,8 @@ sanitize_ld_library_path() {
   fi
 }
 
-export CODEX_MANAGED_BY_NPM=1
 export CODEX_MANAGED_PACKAGE_ROOT="$PACKAGE_ROOT"
-export CODEX_SELF_EXE="$SCRIPT_DIR/codex"
+export CODEX_SELF_EXE="$SCRIPT_DIR/codex.bin"
 export LD_LIBRARY_PATH="$(sanitize_ld_library_path)"
 
 exec "$SCRIPT_DIR/codex.bin" -c check_for_update_on_startup=false "$@"

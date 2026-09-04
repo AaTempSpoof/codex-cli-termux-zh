@@ -2,7 +2,7 @@
 
 面向 Android Termux ARM64 的非官方 OpenAI Codex CLI 简体中文构建。
 
-当前中文构建为 `0.144.5-zh.1`，内置 Codex CLI `0.144.5`。安装文件通过
+当前中文构建为 `0.153.2-zh.1`，内置 Codex CLI `0.153.2`。安装文件通过
 GitHub Releases 分发，不使用 npm 仓库。
 
 ## 一键安装或更新
@@ -28,6 +28,7 @@ codex
 - ARM64 / `aarch64`
 - 不依赖 Node.js 或 npm
 - TUI、斜杠命令说明及主要子页面为简体中文
+- 包含新版 Code Mode 所需的 `codex-code-mode-host`
 - 已修复状态栏 5 小时/每周用量窗口因汉化后无法匹配的问题
 - 命令名、配置键、API 名称和模型名保持原样
 - 服务器动态下发的模型、应用和插件说明可能仍显示原文

@@ -100,6 +100,7 @@ for required_file in \
   bin/codex \
   bin/codex-exec \
   bin/codex.bin \
+  bin/codex-code-mode-host \
   bin/libc++_shared.so \
   VERSION; do
   if [ ! -f "$NEW_ROOT/$required_file" ]; then
@@ -111,7 +112,8 @@ done
 chmod 755 \
   "$NEW_ROOT/bin/codex" \
   "$NEW_ROOT/bin/codex-exec" \
-  "$NEW_ROOT/bin/codex.bin"
+  "$NEW_ROOT/bin/codex.bin" \
+  "$NEW_ROOT/bin/codex-code-mode-host"
 chmod 644 "$NEW_ROOT/bin/libc++_shared.so" "$NEW_ROOT/VERSION"
 
 NEW_VERSION=$(PREFIX="$TERMUX_PREFIX" "$NEW_ROOT/bin/codex" --version)
@@ -119,6 +121,19 @@ case "$NEW_VERSION" in
   "codex-cli "*) ;;
   *)
     echo "错误：下载的 Codex 二进制验证失败。" >&2
+    exit 1
+    ;;
+esac
+
+if ! HOST_HELP=$(LD_LIBRARY_PATH="$NEW_ROOT/bin" "$NEW_ROOT/bin/codex-code-mode-host" --help 2>&1); then
+  echo "错误：下载的 Code Mode host 无法在当前 Android 上加载。" >&2
+  printf '%s\n' "$HOST_HELP" >&2
+  exit 1
+fi
+case "$HOST_HELP" in
+  *"Usage: "*) ;;
+  *)
+    echo "错误：Code Mode host 帮助输出验证失败。" >&2
     exit 1
     ;;
 esac
