@@ -1,0 +1,1762 @@
+diff --git a/codex-rs/tui/assets/tooltips.txt b/codex-rs/tui/assets/tooltips.txt
+index 2ba1eca..28e9c9f 100644
+--- a/codex-rs/tui/assets/tooltips.txt
++++ b/codex-rs/tui/assets/tooltips.txt
+@@ -1,59 +1,59 @@
+ # Tips support Markdown: **emphasis**, `code`, and [label](https://example.com) links.
+ # Tips may use {key:context.action} to insert the configured primary key or chord.
+ # A tip is skipped if any referenced action is unbound or unavailable.
+-Start a fresh idea with `/new`. Your existing session will be saved.
+-Use `/feedback` to collect and (optionally) send logs to OpenAI when something looks off.
+-Switch models or reasoning efforts with `/model`.
+-Use `/permissions` to control when Codex asks for confirmation.
+-Run `/review` to get a code review of your current changes.
+-Use `/skills` to list available skills or ask Codex to use one.
+-Type `$` to mention a skill inline.
+-Type `@` to mention a skill, plugin, or other artifact inline.
+-Use `/status` to see the current model, approvals, token usage, and more.
+-Use `/statusline` to configure which items appear in the area below the composer.
+-Use `/fork` to branch the current chat into a new one.
+-Use `/side` to start a side conversation in a fork without polluting the main thread.
+-Use `/btw` as an alternative to `/side`.
+-Use `/init` to create an `AGENTS.md` with project-specific guidance.
+-Use `/mcp` to list configured Model Context Protocol tools.
+-Use `/rename <name>` to rename your thread for easy finding later.
+-Use `/rename` with no arguments to get a suggested name for the current thread.
+-Run `codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp` to enable the OpenAI documentation MCP in Codex.
+-Visit the [OpenAI Developer Community](https://community.openai.com/c/codex/37) to share ideas with other Codex users.
+-In a local conversation, you can run shell commands by starting your turn with `!` (e.g. `!ls`).
+-Start a message with `/` to autocomplete slash commands.
+-In the main chat, type `Esc Esc` from an empty, idle composer to browse and edit your past turns.
+-Codex supports key chords. When you see a keybind with a space like `a b`, it means press and release `a`, then press and release `b`.
+-The leader key is {key:global.leader}. Press it to begin common key chords.
+-You can submit a turn while Codex is working to steer its behavior.
+-Press {key:composer.queue} to queue a message while Codex is working. It will be sent when Codex finishes its turn.
+-Use `/keymap` to configure keyboard shortcuts.
+-Paste an image with `ctrl+v` to attach it to your message.
+-You can get straight to your list of agents from a shell with `codex agents`.
+-Press {key:global.copy} to copy the latest agent response as Markdown.
+-Use `/copy` to copy a recent turn, blockquote, or code block to your clipboard.
+-Use `/vim` to toggle Vim editing.
+-Moving from another tool? Use `/import` to bring over your setup, project, and recent chats.
+-Use `/hooks` to view and manage lifecycle hooks.
+-Use `/archive` to archive the current session.
+-When worktree support is available, use `/worktree` to start or continue a conversation in a separate Git worktree.
+-Use `codex --worktree` to start a thread in a worktree directly from the shell.
+-Coming back to a conversation? Use `/recap` to summarize it.
+-When voice is available, use `/voice` to start or stop a voice conversation.
+-When voice is available, use `/voice settings` to choose which voice Codex uses in voice mode.
+-When goals are enabled, use `/goal` to set or inspect the objective for a long-running task.
+-Use `/agents` to open the agent command center.
+-Use {key:global.open_agents} to open the agent command center.
+-In the agent command center, use {key:agents.archive} to archive the selected thread.
+-Use `/subagents` to navigate between this session’s subagents.
+-Use `/export` to save your conversation as Markdown.
+-When signed in with ChatGPT, use `/usage` to check your account usage and access available usage limit resets.
+-Use `/title` to choose what appears in your terminal’s title.
+-Use `/theme` to choose a syntax highlighting theme.
+-When plugins are enabled, use `/plugins` to browse plugins.
+-Press {key:global.open_transcript} to open the full transcript.
+-Press {key:global.find_transcript} to search this conversation.
+-Press {key:global.open_external_editor} to edit your current draft in an external editor.
+-Press {key:composer.history_search_previous} to search previously entered prompts.
+-Press {key:chat.increase_reasoning_effort} to increase reasoning effort or {key:chat.decrease_reasoning_effort} to decrease it.
+-Use {key:chat.open_presets} to open presets.
++用 `/new` 开始新对话，当前会话会自动保存
++遇到异常时，用 `/feedback` 收集日志，可选择发送给 OpenAI
++用 `/model` 切换模型或推理强度
++用 `/permissions` 设置 Codex 何时请求确认
++用 `/review` 审查当前代码改动
++用 `/skills` 列出可用技能或让 Codex 使用技能
++输入 `$` 引用技能
++输入 `@` 引用技能、插件或其他内容
++用 `/status` 查看当前模型、审批设置和 Token 用量等
++用 `/statusline` 设置输入框下方显示的项目
++用 `/fork` 从当前对话创建新分支
++用 `/side` 在分支中单独对话，不影响主会话
++`/btw` 与 `/side` 作用相同
++用 `/init` 创建项目指引文件 `AGENTS.md`
++用 `/mcp` 列出已配置的 MCP 工具
++用 `/rename <name>` 给会话改名，方便以后查找
++直接输入 `/rename`，让 Codex 为当前会话建议名称
++运行 `codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp` 启用 OpenAI 文档 MCP
++到 [OpenAI 开发者社区](https://community.openai.com/c/codex/37) 和其他用户交流
++在本地会话中，以 `!` 开头可运行 Shell 命令，例如 `!ls`
++输入 `/` 自动补全斜杠命令
++主对话空闲且输入框为空时，按 `Esc Esc` 浏览和编辑历史消息
++组合键中的空格表示依次按键。例如 `a b` 表示按下并松开 `a` 后再按 `b`
++前缀键是 {key:global.leader}，按下后可使用常见组合键
++Codex 工作时也可以发送消息调整方向
++Codex 工作时按 {key:composer.queue} 将消息排队，本轮结束后自动发送
++用 `/keymap` 设置键盘快捷键
++按 `ctrl+v` 粘贴图片并附在消息中
++在终端运行 `codex agents` 可直接查看智能体列表
++按 {key:global.copy} 将最新回复复制为 Markdown
++用 `/copy` 复制最近的对话、引用或代码块
++用 `/vim` 开关 Vim 模式
++从其他工具迁移时，用 `/import` 导入配置、项目和近期对话
++用 `/hooks` 查看和管理生命周期钩子
++用 `/archive` 归档当前会话
++支持工作树时，用 `/worktree` 在单独的 Git 工作树中开始或继续对话
++在终端运行 `codex --worktree` 可直接在工作树中启动会话
++回到旧对话时，用 `/recap` 查看摘要
++语音可用时，用 `/voice` 开始或结束语音对话
++语音可用时，用 `/voice settings` 选择 Codex 使用的声音
++启用目标功能后，用 `/goal` 设置或查看长期任务目标
++用 `/agents` 打开智能体控制中心
++按 {key:global.open_agents} 打开智能体控制中心
++在智能体控制中心按 {key:agents.archive} 归档所选会话
++用 `/subagents` 切换本次会话的子智能体
++用 `/export` 保存对话为 Markdown
++通过 ChatGPT 登录后，用 `/usage` 查看账户用量和可用的重置次数
++用 `/title` 设置终端标题内容
++用 `/theme` 选择语法高亮主题
++启用插件后，用 `/plugins` 浏览插件
++按 {key:global.open_transcript} 打开完整会话记录
++按 {key:global.find_transcript} 搜索当前对话
++按 {key:global.open_external_editor} 用外部编辑器修改草稿
++按 {key:composer.history_search_previous} 搜索之前输入的提示词
++按 {key:chat.increase_reasoning_effort} 提高推理强度，按 {key:chat.decrease_reasoning_effort} 降低
++按 {key:chat.open_presets} 打开预设
+diff --git a/codex-rs/tui/src/bottom_pane/chat_composer/passive_hints.rs b/codex-rs/tui/src/bottom_pane/chat_composer/passive_hints.rs
+index 64d0222..6f3d73f 100644
+--- a/codex-rs/tui/src/bottom_pane/chat_composer/passive_hints.rs
++++ b/codex-rs/tui/src/bottom_pane/chat_composer/passive_hints.rs
+@@ -307,8 +307,8 @@ impl ChatComposer {
+             hints.add(
+                 Action,
+                 [
+-                    shortcut(key, " to queue message"),
+-                    shortcut(key, " to queue"),
++                    shortcut(key, " 消息入队"),
++                    shortcut(key, " 排队"),
+                 ],
+             );
+         }
+@@ -342,7 +342,7 @@ impl ChatComposer {
+                     Agents,
+                     [shortcut(
+                         key_hint::plain(KeyCode::Left).into(),
+-                        " for agents",
++                        " 智能体",
+                     )],
+                 );
+             }
+@@ -353,16 +353,16 @@ impl ChatComposer {
+             {
+                 let label = if key.is_press(escape) && self.should_handle_vim_insert_escape(escape)
+                 {
+-                    " twice to interrupt"
++                    " 按两次中断"
+                 } else {
+-                    " to interrupt"
++                    " 中断"
+                 };
+                 hints.add(
+                     if empty { Action } else { Interrupt },
+                     [shortcut(key, label)],
+                 );
+             } else if empty && let Some(key) = self.footer.toggle_shortcuts_key {
+-                hints.add(Shortcuts, [shortcut(key, " for shortcuts")]);
++                hints.add(Shortcuts, [shortcut(key, " 快捷键")]);
+             }
+         }
+         let show_warning = self.show_warning_notice(options);
+diff --git a/codex-rs/tui/src/bottom_pane/footer.rs b/codex-rs/tui/src/bottom_pane/footer.rs
+index 05aeefc..580fab8 100644
+--- a/codex-rs/tui/src/bottom_pane/footer.rs
++++ b/codex-rs/tui/src/bottom_pane/footer.rs
+@@ -154,7 +154,7 @@ impl CollaborationModeIndicator {
+         if show_cycle_hint {
+             line.push_span(" (".set_style(secondary_text_style()));
+             line.extend(key_hint::shift(KeyCode::Tab).spans());
+-            line.push_span(" to cycle)".set_style(secondary_text_style()));
++            line.push_span(" 切换)".set_style(secondary_text_style()));
+         }
+         line
+     }
+@@ -313,27 +313,27 @@ fn left_side_line(
+         SummaryHintKind::Shortcuts => {
+             if let Some(key) = key_hints.agents {
+                 line.extend(key.spans());
+-                line.push_span(" for agents".set_style(secondary_text_style()));
++                line.push_span(" 智能体".set_style(secondary_text_style()));
+                 if key_hints.toggle_shortcuts.is_some() {
+                     line.push_span(" · ".set_style(secondary_text_style()));
+                 }
+             }
+             if let Some(key) = key_hints.toggle_shortcuts {
+                 line.extend(key.spans());
+-                line.push_span(" for shortcuts".set_style(secondary_text_style()));
++                line.push_span(" 快捷键".set_style(secondary_text_style()));
+             }
+         }
+         SummaryHintKind::QueueMessage => {
+             if let Some(key) = key_hints.queue {
+                 line.extend(key.spans());
+-                line.push_span(" to queue message".set_style(secondary_text_style()));
++                line.push_span(" 消息入队".set_style(secondary_text_style()));
+             }
+         }
+         #[cfg(test)]
+         SummaryHintKind::QueueShort => {
+             if let Some(key) = key_hints.queue {
+                 line.extend(key.spans());
+-                line.push_span(" to queue".set_style(secondary_text_style()));
++                line.push_span(" 排队".set_style(secondary_text_style()));
+             }
+         }
+     };
+@@ -573,14 +573,14 @@ pub(crate) fn goal_status_indicator_line(
+                 "Pursuing goal".to_string()
+             }
+         }
+-        GoalStatusIndicator::Paused => "Goal paused (/goal resume)".to_string(),
+-        GoalStatusIndicator::Blocked => "Goal stalled (/goal resume)".to_string(),
+-        GoalStatusIndicator::UsageLimited => "Goal hit usage limits (/goal resume)".to_string(),
++        GoalStatusIndicator::Paused => "已暂停 (/goal resume)".to_string(),
++        GoalStatusIndicator::Blocked => "受阻 (/goal resume)".to_string(),
++        GoalStatusIndicator::UsageLimited => "达到用量上限 (/goal resume)".to_string(),
+         GoalStatusIndicator::BudgetLimited { usage } => {
+             if let Some(usage) = usage {
+                 format!("Goal unmet ({usage})")
+             } else {
+-                "Goal abandoned".to_string()
++                "已放弃目标".to_string()
+             }
+         }
+         GoalStatusIndicator::Complete { usage } => {
+@@ -857,7 +857,7 @@ fn passive_footer_suffix(props: &FooterProps, has_status: bool) -> Line<'static>
+             line.push_span(" · ".set_style(secondary_text_style()));
+         }
+         line.extend(key.spans());
+-        line.push_span(" for agents".set_style(secondary_text_style()));
++        line.push_span(" 智能体".set_style(secondary_text_style()));
+     }
+     line
+ }
+@@ -924,7 +924,7 @@ pub(crate) fn footer_hint_items_line(items: &[(String, String)]) -> Line<'static
+
+ fn quit_shortcut_reminder_line(key: KeyBinding) -> Line<'static> {
+     let mut line = Line::from(key.spans());
+-    line.push_span(" again to quit".set_style(secondary_text_style()));
++    line.push_span(" 再按一次退出".set_style(secondary_text_style()));
+     line
+ }
+
+@@ -932,13 +932,13 @@ fn esc_hint_line(esc_backtrack_hint: bool) -> Line<'static> {
+     let esc = key_hint::plain(KeyCode::Esc);
+     if esc_backtrack_hint {
+         let mut line = Line::from(esc.spans());
+-        line.push_span(" again to edit previous message".set_style(secondary_text_style()));
++        line.push_span(" 再按一次编辑上条消息".set_style(secondary_text_style()));
+         line
+     } else {
+         let mut line = Line::from(esc.spans());
+         line.push_span(" ".set_style(secondary_text_style()));
+         line.extend(esc.spans());
+-        line.push_span(" to edit previous message".set_style(secondary_text_style()));
++        line.push_span(" 编辑上一条消息".set_style(secondary_text_style()));
+         line
+     }
+ }
+@@ -947,7 +947,7 @@ pub(crate) fn context_window_line(percent: Option<i64>, used_tokens: Option<i64>
+     if let Some(percent) = percent {
+         let percent = percent.clamp(0, 100);
+         return Line::from(vec![
+-            Span::from(format!("{percent}% context left")).set_style(secondary_text_style()),
++            Span::from(format!("上下文剩余 {percent}%")).set_style(secondary_text_style()),
+         ]);
+     }
+
+@@ -959,7 +959,7 @@ pub(crate) fn context_window_line(percent: Option<i64>, used_tokens: Option<i64>
+     }
+
+     Line::from(vec![
+-        Span::from("100% context left").set_style(secondary_text_style()),
++        Span::from("上下文剩余 100%").set_style(secondary_text_style()),
+     ])
+ }
+
+diff --git a/codex-rs/tui/src/bottom_pane/memories_settings_view.rs b/codex-rs/tui/src/bottom_pane/memories_settings_view.rs
+index 5cc3862..7305b9b 100644
+--- a/codex-rs/tui/src/bottom_pane/memories_settings_view.rs
++++ b/codex-rs/tui/src/bottom_pane/memories_settings_view.rs
+@@ -81,20 +81,20 @@ impl MemoriesSettingsView {
+             items: vec![
+                 MemoriesMenuItem::Setting {
+                     setting: MemoriesSetting::Use,
+-                    name: "Use memories",
+-                    description: "Use memories starting with the next thread",
++                    name: "使用记忆",
++                    description: "从下次会话开始使用记忆",
+                     enabled: use_memories,
+                 },
+                 MemoriesMenuItem::Setting {
+                     setting: MemoriesSetting::Generate,
+-                    name: "Generate memories",
+-                    description: "Generate memories from this thread and future threads",
++                    name: "生成记忆",
++                    description: "从本次及后续会话生成记忆",
+                     enabled: generate_memories,
+                 },
+                 MemoriesMenuItem::Action {
+                     action: MemoriesAction::Reset,
+-                    name: "Reset all memories",
+-                    description: "Clear local memory files and summaries without changing existing threads",
++                    name: "重置全部记忆",
++                    description: "清除本地记忆文件和摘要，保留现有会话",
+                 },
+             ],
+             state: ScrollState::new(),
+@@ -122,7 +122,7 @@ impl MemoriesSettingsView {
+         header.push(Paragraph::new(Line::from("Memories".bold())).wrap(Wrap { trim: false }));
+         header.push(
+             Paragraph::new(Line::from(
+-                "Choose how Codex uses and creates memories. Changes are saved to config.toml"
++                "配置记忆的使用和生成，设置将保存到 config.toml"
+                     .dim(),
+             ))
+             .wrap(Wrap { trim: false }),
+@@ -133,11 +133,11 @@ impl MemoriesSettingsView {
+     fn reset_confirmation_header(&self) -> ColumnRenderable<'_> {
+         let mut header = ColumnRenderable::new();
+         header.push(
+-            Paragraph::new(Line::from("Reset all memories?".bold())).wrap(Wrap { trim: false }),
++            Paragraph::new(Line::from("重置全部记忆?".bold())).wrap(Wrap { trim: false }),
+         );
+         header.push(
+             Paragraph::new(Line::from(
+-                "This clears local memory files and rollout summaries for the current Codex home."
++                "将清除当前 Codex 主目录的本地记忆文件和会话摘要"
+                     .dim(),
+             ))
+             .wrap(Wrap { trim: false }),
+@@ -163,7 +163,7 @@ impl MemoriesSettingsView {
+
+     fn build_rows(&self) -> Vec<GenericDisplayRow> {
+         if let Some(state) = self.reset_confirmation.as_ref() {
+-            return ["Reset all memories", "Go back"]
++            return ["重置全部记忆", "Go back"]
+                 .into_iter()
+                 .enumerate()
+                 .map(|(idx, name)| GenericDisplayRow {
+diff --git a/codex-rs/tui/src/bottom_pane/mentions_v2/render.rs b/codex-rs/tui/src/bottom_pane/mentions_v2/render.rs
+index 91f2c26..0ab758a 100644
+--- a/codex-rs/tui/src/bottom_pane/mentions_v2/render.rs
++++ b/codex-rs/tui/src/bottom_pane/mentions_v2/render.rs
+@@ -102,7 +102,7 @@ pub(super) fn render_popup(
+         .unwrap_or_default();
+     render_filled_tab_bar(&modes.map(SearchMode::label), active, inset(tabs), buf);
+     let query = if query.is_empty() {
+-        "Type to search mentions"
++        "搜索引用项"
+     } else {
+         query
+     };
+diff --git a/codex-rs/tui/src/bottom_pane/popup_consts.rs b/codex-rs/tui/src/bottom_pane/popup_consts.rs
+index 12baeb5..4c77dc3 100644
+--- a/codex-rs/tui/src/bottom_pane/popup_consts.rs
++++ b/codex-rs/tui/src/bottom_pane/popup_consts.rs
+@@ -16,18 +16,18 @@ pub(crate) const MAX_POPUP_ROWS: usize = 8;
+ /// Standard footer hint text used by popups.
+ pub(crate) fn standard_popup_hint_line() -> Line<'static> {
+     Line::from(vec![
+-        "Press ".into(),
++        "按 ".into(),
+         key_hint::plain(KeyCode::Enter).into(),
+-        " to confirm or ".into(),
++        " 确认，或 ".into(),
+         key_hint::plain(KeyCode::Esc).into(),
+-        " to go back".into(),
++        " 返回".into(),
+     ])
+ }
+
+ /// Compact footer for shared pickers, using only the configured list actions.
+ pub(crate) fn picker_hint_line_for_keymap(list_keymap: &ListKeymap) -> Line<'static> {
+     let mut spans = Vec::new();
+-    for (action, label) in [(ListAction::Accept, "select"), (ListAction::Cancel, "back")] {
++    for (action, label) in [(ListAction::Accept, "选择"), (ListAction::Cancel, "返回")] {
+         if let Some(hint) = list_keymap.primary_hint(action) {
+             if !spans.is_empty() {
+                 spans.push(" · ".dim());
+@@ -47,12 +47,12 @@ pub(crate) fn accept_cancel_hint_line(
+ ) -> Line<'static> {
+     let mut spans = Vec::new();
+     if let Some(accept) = accept {
+-        spans.push("Press ".dim());
++        spans.push("按 ".dim());
+         spans.extend(accept.spans());
+         spans.push(format!(" {accept_label}").dim());
+     }
+     if let Some(cancel) = cancel {
+-        spans.push(if spans.is_empty() { "Press " } else { " or " }.dim());
++        spans.push(if spans.is_empty() { "按 " } else { " 或 " }.dim());
+         spans.extend(cancel.spans());
+         spans.push(format!(" {cancel_label}").dim());
+     }
+diff --git a/codex-rs/tui/src/bottom_pane/skills_toggle_view.rs b/codex-rs/tui/src/bottom_pane/skills_toggle_view.rs
+index ecb4feb..4211e25 100644
+--- a/codex-rs/tui/src/bottom_pane/skills_toggle_view.rs
++++ b/codex-rs/tui/src/bottom_pane/skills_toggle_view.rs
+@@ -34,7 +34,7 @@ use super::popup_consts::MAX_POPUP_ROWS;
+ use super::scroll_state::ScrollState;
+ use super::selection_popup_common::GenericDisplayRow;
+
+-const SEARCH_PLACEHOLDER: &str = "Type to search skills";
++const SEARCH_PLACEHOLDER: &str = "输入以搜索技能";
+
+ pub(crate) struct SkillsToggleItem {
+     pub name: String,
+diff --git a/codex-rs/tui/src/bottom_pane/status_line_setup.rs b/codex-rs/tui/src/bottom_pane/status_line_setup.rs
+index 12deb28..ee8cd27 100644
+--- a/codex-rs/tui/src/bottom_pane/status_line_setup.rs
++++ b/codex-rs/tui/src/bottom_pane/status_line_setup.rs
+@@ -179,64 +179,64 @@ impl StatusLineItem {
+     /// User-visible description shown in the popup.
+     pub(crate) fn description(self) -> &'static str {
+         match self {
+-            StatusLineItem::ModelName => "Current model name",
+-            StatusLineItem::ModelWithReasoning => "Current model name with reasoning level",
+-            StatusLineItem::Reasoning => "Current reasoning level",
++            StatusLineItem::ModelName => "当前模型名称",
++            StatusLineItem::ModelWithReasoning => "当前模型名称和推理强度",
++            StatusLineItem::Reasoning => "当前推理强度",
+             StatusLineItem::Profile => {
+-                "Config profile selected with --profile (omitted when unset)"
++                "通过 --profile 选择的配置（未设置时隐藏）"
+             }
+-            StatusLineItem::Provider => "Model provider for the active thread",
+-            StatusLineItem::CurrentDir => "Current working directory",
+-            StatusLineItem::ProjectRoot => "Project name (omitted when unavailable)",
+-            StatusLineItem::Hostname => "Current machine hostname (omitted when unavailable)",
+-            StatusLineItem::GitBranch => "Current Git branch (omitted when unavailable)",
++            StatusLineItem::Provider => "当前会话的模型提供方",
++            StatusLineItem::CurrentDir => "当前工作目录",
++            StatusLineItem::ProjectRoot => "项目名称（不可用时隐藏）",
++            StatusLineItem::Hostname => "当前设备的主机名（不可用时隐藏）",
++            StatusLineItem::GitBranch => "当前 Git 分支（不可用时隐藏）",
+             StatusLineItem::PullRequestNumber => {
+-                "Open pull request number for the current branch (omitted when unavailable)"
++                "当前分支尚未关闭的 PR 编号（不可用时隐藏）"
+             }
+             StatusLineItem::BranchChanges => {
+-                "Committed branch changes against the default branch (omitted when unavailable)"
++                "相对默认分支已提交的改动（不可用时隐藏）"
+             }
+-            StatusLineItem::Status => "Compact session run-state text (Ready, Working, Thinking)",
+-            StatusLineItem::Permissions => "Active permission profile or sandbox mode",
+-            StatusLineItem::ApprovalMode => "Active command approval mode",
++            StatusLineItem::Status => "会话状态简写，如就绪、工作中、思考中",
++            StatusLineItem::Permissions => "当前权限配置或沙箱模式",
++            StatusLineItem::ApprovalMode => "当前命令审批模式",
+             StatusLineItem::ContextRemaining => {
+-                "Percentage of context window remaining (omitted when unknown)"
++                "上下文窗口剩余百分比（未知时隐藏）"
+             }
+             StatusLineItem::ContextUsed => {
+-                "Percentage of context window used (omitted when unknown)"
++                "上下文窗口已用百分比（未知时隐藏）"
+             }
+             StatusLineItem::FiveHourLimit => {
+-                "Remaining usage on the primary usage limit (omitted when unavailable)"
++                "主要用量限额的剩余额度（不可用时隐藏）"
+             }
+             StatusLineItem::WeeklyLimit => {
+-                "Remaining usage on the secondary usage limit (omitted when unavailable)"
++                "次要用量限额的剩余额度（不可用时隐藏）"
+             }
+-            StatusLineItem::CodexVersion => "Codex application version",
++            StatusLineItem::CodexVersion => "Codex 应用版本",
+             StatusLineItem::ContextWindowSize => {
+-                "Total context window size in tokens (omitted when unknown)"
++                "上下文窗口的 Token 总容量（未知时隐藏）"
+             }
+-            StatusLineItem::UsedTokens => "Total tokens used in session (omitted when zero)",
+-            StatusLineItem::TotalInputTokens => "Total input tokens used in session",
+-            StatusLineItem::TotalOutputTokens => "Total output tokens used in session",
++            StatusLineItem::UsedTokens => "会话已用 Token 总数（为零时隐藏）",
++            StatusLineItem::TotalInputTokens => "会话输入 Token 总数",
++            StatusLineItem::TotalOutputTokens => "会话输出 Token 总数",
+             StatusLineItem::ThreadCredits => {
+-                "Estimated current-thread credits (Enterprise workspaces only; omitted when unavailable)"
++                "当前会话的预估点数（企业工作区可用，无数据时隐藏）"
+             }
+             StatusLineItem::EstimatedThreadCost => {
+-                "Estimated current-thread cost in USD (Enterprise workspaces only; omitted when unavailable)"
++                "当前会话的预估美元费用（企业工作区可用，无数据时隐藏）"
+             }
+-            StatusLineItem::SessionId => "Current thread identifier (omitted until thread starts)",
+-            StatusLineItem::FastMode => "Effective processing tier for the current model",
+-            StatusLineItem::Daybreak => "Whether Daybreak is enabled for this thread",
+-            StatusLineItem::RawOutput => "Whether raw scrollback mode is active",
+-            StatusLineItem::ThreadName => "Current thread name (omitted when unnamed)",
++            StatusLineItem::SessionId => "当前会话标识符（会话开始前隐藏）",
++            StatusLineItem::FastMode => "当前模型实际使用的处理层级",
++            StatusLineItem::Daybreak => "当前会话是否启用了 Daybreak",
++            StatusLineItem::RawOutput => "是否启用了原始回滚模式",
++            StatusLineItem::ThreadName => "当前会话名称（未命名时隐藏）",
+             StatusLineItem::ThreadTitle => {
+-                "Current thread title, or thread identifier when unnamed"
++                "当前会话标题，未命名时显示会话标识符"
+             }
+             StatusLineItem::WorkspaceHeadline => {
+-                "Workspace notification headline (Enterprise workspaces only; omitted when unavailable)"
++                "工作区通知标题（企业工作区可用，无数据时隐藏）"
+             }
+             StatusLineItem::TaskProgress => {
+-                "Latest task progress from update_plan (omitted until available)"
++                "update_plan 最新任务进度（无数据时隐藏）"
+             }
+         }
+     }
+@@ -326,7 +326,7 @@ impl StatusLineSetupView {
+         let mut items = Vec::new();
+         if let StatuslineProviderActions::CreateAndChoose { backend, thread_id } = providers {
+             items.push(MultiSelectItem {
+-                name: "Choose a status line provider".into(),
++                name: "选择状态栏提供方".into(),
+                 orderable: false,
+                 on_activate: Some(Box::new(|tx, key| {
+                     tx.send(AppEvent::OpenStatuslinePicker(key))
+@@ -334,7 +334,7 @@ impl StatusLineSetupView {
+                 ..Default::default()
+             });
+             items.push(MultiSelectItem {
+-                name: "Create a custom status line".into(),
++                name: "创建自定义状态栏".into(),
+                 orderable: false,
+                 section_break_after: true,
+                 on_activate: Some(Box::new(move |tx, key| {
+@@ -349,8 +349,8 @@ impl StatusLineSetupView {
+         }
+         items.push(MultiSelectItem {
+             id: STATUS_LINE_USE_THEME_COLORS_ITEM_ID.to_string(),
+-            name: "Use theme colors".to_string(),
+-            description: Some("Apply colors from the active /theme".to_string()),
++            name: "用主题色".to_string(),
++            description: Some("应用当前 /theme 的配色".to_string()),
+             enabled: use_theme_colors,
+             orderable: false,
+             section_break_after: true,
+@@ -365,8 +365,8 @@ impl StatusLineSetupView {
+
+         Self {
+             picker: MultiSelectPicker::builder(
+-                "Configure Status Line".to_string(),
+-                Some("Select which items to display in the status line.".to_string()),
++                "配置状态栏".to_string(),
++                Some("选择状态栏中显示的项目".to_string()),
+                 app_event_tx,
+             )
+             .list_keymap(list_keymap)
+diff --git a/codex-rs/tui/src/bottom_pane/title_setup.rs b/codex-rs/tui/src/bottom_pane/title_setup.rs
+index 6c311c9..9794708 100644
+--- a/codex-rs/tui/src/bottom_pane/title_setup.rs
++++ b/codex-rs/tui/src/bottom_pane/title_setup.rs
+@@ -91,50 +91,50 @@ pub(crate) enum TerminalTitleItem {
+ impl TerminalTitleItem {
+     pub(crate) fn description(self) -> &'static str {
+         match self {
+-            TerminalTitleItem::AppName => "Codex app name",
+-            TerminalTitleItem::Project => "Project name (falls back to current directory name)",
+-            TerminalTitleItem::CurrentDir => "Current working directory",
++            TerminalTitleItem::AppName => "Codex 名称",
++            TerminalTitleItem::Project => "项目名（缺省时显示当前目录名）",
++            TerminalTitleItem::CurrentDir => "当前工作目录",
+             TerminalTitleItem::Spinner => {
+-                "Spinner while working, action-required message while blocked"
++                "工作时显示动画，阻塞时提示所需操作"
+             }
+             TerminalTitleItem::Status => {
+-                "Compact session run-state text (Ready, Working, Thinking)"
++                "会话状态简写，如就绪、工作中、思考中"
+             }
+-            TerminalTitleItem::ThreadName => "Current thread name (omitted when unnamed)",
+-            TerminalTitleItem::Thread => "Current thread title, or thread identifier when unnamed",
+-            TerminalTitleItem::GitBranch => "Current Git branch (omitted when unavailable)",
++            TerminalTitleItem::ThreadName => "当前会话名称（未命名时隐藏）",
++            TerminalTitleItem::Thread => "当前会话标题，未命名时显示会话标识符",
++            TerminalTitleItem::GitBranch => "当前 Git 分支（不可用时隐藏）",
+             TerminalTitleItem::ContextRemaining => {
+-                "Percentage of context window remaining (omitted when unknown)"
++                "上下文窗口剩余百分比（未知时隐藏）"
+             }
+             TerminalTitleItem::ContextUsed => {
+-                "Percentage of context window used (omitted when unknown)"
++                "上下文窗口已用百分比（未知时隐藏）"
+             }
+             TerminalTitleItem::FiveHourLimit => {
+-                "Remaining usage on the primary usage limit (omitted when unavailable)"
++                "主要用量限额的剩余额度（不可用时隐藏）"
+             }
+             TerminalTitleItem::WeeklyLimit => {
+-                "Remaining usage on the secondary usage limit (omitted when unavailable)"
++                "次要用量限额的剩余额度（不可用时隐藏）"
+             }
+-            TerminalTitleItem::CodexVersion => "Codex application version",
+-            TerminalTitleItem::UsedTokens => "Total tokens used in session (omitted when zero)",
+-            TerminalTitleItem::TotalInputTokens => "Total input tokens used in session",
+-            TerminalTitleItem::TotalOutputTokens => "Total output tokens used in session",
++            TerminalTitleItem::CodexVersion => "Codex 应用版本",
++            TerminalTitleItem::UsedTokens => "会话已用 Token 总数（为零时隐藏）",
++            TerminalTitleItem::TotalInputTokens => "会话输入 Token 总数",
++            TerminalTitleItem::TotalOutputTokens => "会话输出 Token 总数",
+             TerminalTitleItem::ThreadCredits => {
+-                "Estimated current-thread credits (Enterprise workspaces only; omitted when unavailable)"
++                "当前会话的预估点数（企业工作区可用，无数据时隐藏）"
+             }
+             TerminalTitleItem::EstimatedThreadCost => {
+-                "Estimated current-thread cost (Enterprise workspaces only; omitted when unavailable)"
++                "当前会话的预估费用（企业工作区可用，无数据时隐藏）"
+             }
+             TerminalTitleItem::SessionId => {
+-                "Current thread identifier (omitted until thread starts)"
++                "当前会话标识符（会话开始前隐藏）"
+             }
+-            TerminalTitleItem::FastMode => "Effective processing tier for the current model",
+-            TerminalTitleItem::Daybreak => "Whether Daybreak is enabled for this thread",
+-            TerminalTitleItem::Model => "Current model name",
+-            TerminalTitleItem::ModelWithReasoning => "Current model name with reasoning level",
+-            TerminalTitleItem::Reasoning => "Current reasoning level",
++            TerminalTitleItem::FastMode => "当前模型实际使用的处理层级",
++            TerminalTitleItem::Daybreak => "当前会话是否启用了 Daybreak",
++            TerminalTitleItem::Model => "当前模型名称",
++            TerminalTitleItem::ModelWithReasoning => "当前模型名称和推理强度",
++            TerminalTitleItem::Reasoning => "当前推理强度",
+             TerminalTitleItem::TaskProgress => {
+-                "Latest task progress from update_plan (omitted until available)"
++                "update_plan 最新任务进度（无数据时隐藏）"
+             }
+         }
+     }
+@@ -260,8 +260,8 @@ pub(crate) fn terminal_title_setup(
+         TerminalTitleItem::preview_item,
+     );
+     MultiSelectPicker::builder(
+-        "Configure Terminal Title".to_string(),
+-        Some("Select which items to display in the terminal title.".to_string()),
++        "配置终端标题".to_string(),
++        Some("选择终端标题中显示的项目".to_string()),
+         app_event_tx,
+     )
+     .list_keymap(list_keymap)
+diff --git a/codex-rs/tui/src/chatwidget.rs b/codex-rs/tui/src/chatwidget.rs
+index 0bf869c..d076341 100644
+--- a/codex-rs/tui/src/chatwidget.rs
++++ b/codex-rs/tui/src/chatwidget.rs
+@@ -174,9 +174,9 @@ const DEFAULT_MODEL_DISPLAY_NAME: &str = "loading";
+ const TRUSTED_ACCESS_FOR_CYBER_VERIFICATION_WARNING: &str = "Your conversations have multiple flags for possible cybersecurity risk. Responses may take longer because extra safety checks are on. To get authorized for security work, join the Trusted Access for Cyber program: https://chatgpt.com/cyber";
+ const MEMORIES_ENABLE_NOTICE: &str = "Memories will be enabled in the next session.";
+ const MEMORIES_DOC_URL: &str = "https://developers.openai.com/codex/memories";
+-const PLAN_MODE_REASONING_SCOPE_TITLE: &str = "Apply reasoning change";
+-const PLAN_MODE_REASONING_SCOPE_PLAN_ONLY: &str = "Apply to Plan mode override";
+-const PLAN_MODE_REASONING_SCOPE_ALL_MODES: &str = "Apply to global default and Plan mode override";
++const PLAN_MODE_REASONING_SCOPE_TITLE: &str = "应用推理设置";
++const PLAN_MODE_REASONING_SCOPE_PLAN_ONLY: &str = "应用到计划模式";
++const PLAN_MODE_REASONING_SCOPE_ALL_MODES: &str = "应用到全局默认值和计划模式";
+ const CONNECTORS_SELECTION_VIEW_ID: &str = "connectors-selection";
+ const PET_SELECTION_LOADING_VIEW_ID: &str = "pet-selection-loading";
+ const AMBIENT_PET_WRAP_GAP_COLUMNS: u16 = 2;
+@@ -2246,8 +2246,8 @@ impl Drop for ChatWidget {
+     }
+ }
+
+-const PLACEHOLDER: &str = "Ask Codex to do anything";
+-const SIDE_PLACEHOLDER: &str = "Ask a follow-up question";
++const PLACEHOLDER: &str = "想让 Codex 做什么";
++const SIDE_PLACEHOLDER: &str = "继续提问";
+
+ // Extract the first bold (Markdown) element in the form **...** from `s`.
+ // Returns the inner text if found; otherwise `None`.
+diff --git a/codex-rs/tui/src/chatwidget/cloud_plugins.rs b/codex-rs/tui/src/chatwidget/cloud_plugins.rs
+index 3f111d5..e2a2747 100644
+--- a/codex-rs/tui/src/chatwidget/cloud_plugins.rs
++++ b/codex-rs/tui/src/chatwidget/cloud_plugins.rs
+@@ -97,7 +97,7 @@ impl ChatWidget {
+             params.subtitle = Some("Select a plugin to view details.".to_string());
+             params.is_searchable = true;
+             params.auto_number_shortcuts = false;
+-            params.search_placeholder = Some("Type to search plugins".to_string());
++            params.search_placeholder = Some("输入以搜索插件".to_string());
+             params.items = plugins
+                 .iter()
+                 .map(|plugin| {
+@@ -124,8 +124,8 @@ impl ChatWidget {
+                 .collect();
+         } else {
+             let status = match result {
+-                Ok(None) => "Loading your ChatGPT plugins…".to_string(),
+-                Ok(Some(_)) => "No installed ChatGPT plugins are available.".to_string(),
++                Ok(None) => "加载 ChatGPT 插件…".to_string(),
++                Ok(Some(_)) => "暂无可用的已安装 ChatGPT 插件".to_string(),
+                 Err(error) => format!("Could not load your ChatGPT plugins. {error}"),
+             };
+             params.items.push(SelectionItem {
+diff --git a/codex-rs/tui/src/chatwidget/connectors.rs b/codex-rs/tui/src/chatwidget/connectors.rs
+index 15b0554..1270e67 100644
+--- a/codex-rs/tui/src/chatwidget/connectors.rs
++++ b/codex-rs/tui/src/chatwidget/connectors.rs
+@@ -346,7 +346,7 @@ impl ChatWidget {
+             header: Box::new(header),
+             items,
+             is_searchable: true,
+-            search_placeholder: Some("Type to search apps".to_string()),
++            search_placeholder: Some("搜索应用".to_string()),
+             col_width_mode: ColumnWidthMode::AutoAllRows,
+             initial_selected_idx,
+             ..SelectionViewParams::picker()
+diff --git a/codex-rs/tui/src/chatwidget/copy_picker.rs b/codex-rs/tui/src/chatwidget/copy_picker.rs
+index eb2353a..27552d8 100644
+--- a/codex-rs/tui/src/chatwidget/copy_picker.rs
++++ b/codex-rs/tui/src/chatwidget/copy_picker.rs
+@@ -94,7 +94,7 @@ impl ChatWidget {
+             .collect();
+
+         self.show_selection_view(SelectionViewParams {
+-            title: Some("Copy to clipboard".into()),
++            title: Some("复制到剪贴板".into()),
+             items,
+             ..SelectionViewParams::picker()
+         });
+diff --git a/codex-rs/tui/src/chatwidget/interaction.rs b/codex-rs/tui/src/chatwidget/interaction.rs
+index 8b7e7b1..f59051c 100644
+--- a/codex-rs/tui/src/chatwidget/interaction.rs
++++ b/codex-rs/tui/src/chatwidget/interaction.rs
+@@ -633,7 +633,7 @@ impl ChatWidget {
+                 KeyEventAction::CopyLastResponse(markdown.into())
+             }
+             _ => {
+-                self.add_error_message("No agent response to copy".into());
++                self.add_error_message("暂无可复制的回复".into());
+                 KeyEventAction::None
+             }
+         };
+@@ -665,16 +665,16 @@ impl ChatWidget {
+         let tx = self.app_event_tx.clone();
+         let existing_name = self.thread_name.as_deref().filter(|name| !name.is_empty());
+         let title = if existing_name.is_some() {
+-            "Rename thread"
++            "重命名会话"
+         } else {
+-            "Name thread"
++            "为会话命名"
+         };
+         let suggestion_request = self
+             .thread_id
+             .map(|thread_id| (thread_id, uuid::Uuid::new_v4()));
+         let mut view = CustomPromptView::new(
+             title.to_string(),
+-            "Type a name and press Enter".to_string(),
++            "输入名称并按回车".to_string(),
+             /*initial_text*/ existing_name.unwrap_or_default().to_string(),
+             /*context_label*/ None,
+             Box::new(move |name: String| {
+diff --git a/codex-rs/tui/src/chatwidget/model_popup_state.rs b/codex-rs/tui/src/chatwidget/model_popup_state.rs
+index 25aba51..497f1bd 100644
+--- a/codex-rs/tui/src/chatwidget/model_popup_state.rs
++++ b/codex-rs/tui/src/chatwidget/model_popup_state.rs
+@@ -39,7 +39,7 @@ impl ChatWidget {
+             model_ids,
+             SelectionViewParams {
+                 view_id: Some(PERSISTENT_MODEL_VIEW_ID),
+-                header: self.model_menu_header("Select a Model for Persistent Mode", ""),
++                header: self.model_menu_header("选择持久模式使用的模型", ""),
+                 items,
+                 ..SelectionViewParams::picker()
+             },
+@@ -189,7 +189,7 @@ impl ChatWidget {
+         if loading {
+             match &result {
+                 Ok(presets) => self.open_model_popup_with_presets(presets.clone()),
+-                Err(_) => self.add_error_message("Could not load models. Try /model again.".into()),
++                Err(_) => self.add_error_message("模型加载失败，请重试 /model".into()),
+             }
+             if self.no_modal_or_popup_active() {
+                 self.on_modal_or_popup_closed();
+diff --git a/codex-rs/tui/src/chatwidget/model_popups.rs b/codex-rs/tui/src/chatwidget/model_popups.rs
+index e8b5e3c..b3b32b9 100644
+--- a/codex-rs/tui/src/chatwidget/model_popups.rs
++++ b/codex-rs/tui/src/chatwidget/model_popups.rs
+@@ -19,7 +19,7 @@ impl ChatWidget {
+     pub(crate) fn open_model_popup(&mut self) {
+         if !self.is_session_configured() {
+             self.add_info_message(
+-                "Model selection is disabled until startup completes.".to_string(),
++                "启动完成前无法选择模型".to_string(),
+                 /*hint*/ None,
+             );
+             return;
+@@ -45,7 +45,7 @@ impl ChatWidget {
+         if presets.is_empty() {
+             self.bottom_pane.show_selection_view(SelectionViewParams {
+                 view_id: Some(MODEL_LOADING_VIEW_ID),
+-                title: Some("Loading models…".into()),
++                title: Some("加载模型…".into()),
+                 ..SelectionViewParams::picker()
+             });
+         } else {
+@@ -82,9 +82,9 @@ impl ChatWidget {
+     fn model_picker_header(&self, mut header: Vec<Line<'static>>) -> Box<dyn Renderable> {
+         if self.provider_requires_session_selection() {
+             if self.model_catalog.provider().is_none() {
+-                header.push("Showing the server’s default models.".dim().into());
++                header.push("显示服务端的默认模型".dim().into());
+             }
+-            header.push("Changes apply only to this session.".dim().into());
++            header.push("改动仅适用于本次会话".dim().into());
+         }
+         Box::new(Paragraph::new(header).wrap(Wrap { trim: false }))
+     }
+@@ -206,11 +206,11 @@ impl ChatWidget {
+
+             let is_current = !items.iter().any(|item| item.is_current);
+             let description = Some(format!(
+-                "Choose a specific model and reasoning level (current: {current_label})"
++                "选择模型和推理强度（当前为 {current_label}）"
+             ));
+
+             items.push(SelectionItem {
+-                name: "All models".to_string(),
++                name: "全部模型".to_string(),
+                 description,
+                 is_current,
+                 actions,
+@@ -220,8 +220,8 @@ impl ChatWidget {
+         }
+
+         let header = self.model_menu_header(
+-            "Select Model",
+-            "Pick a quick auto mode or browse all models.",
++            "选择模型",
++            "选择自动模式或浏览全部模型",
+         );
+         self.show_model_selection_view(
+             model_ids,
+@@ -273,7 +273,7 @@ impl ChatWidget {
+         if presets.is_empty() {
+             self.bottom_pane.dismiss_view_by_id(view_id);
+             self.add_info_message(
+-                "No additional models are available right now.".to_string(),
++                "当前没有其他可用模型".to_string(),
+                 /*hint*/ None,
+             );
+             return;
+@@ -315,7 +315,7 @@ impl ChatWidget {
+             });
+         }
+
+-        let header = self.model_menu_header("Select Model and Effort", "");
++        let header = self.model_menu_header("模型与推理强度", "");
+         self.show_model_selection_view(
+             model_ids,
+             SelectionViewParams {
+@@ -600,7 +600,7 @@ impl ChatWidget {
+             let effort = choice.clone();
+             let mut effort_label = Self::reasoning_effort_label(&effort);
+             if Some(choice) == default_choice.as_ref() {
+-                effort_label.push_str(" (default)");
++                effort_label.push_str("（默认）");
+             }
+
+             let description = supported
+@@ -655,7 +655,7 @@ impl ChatWidget {
+                 }));
+             })];
+             items.push(SelectionItem {
+-                name: "More reasoning…".to_string(),
++                name: "更多推理强度…".to_string(),
+                 description: Some(format!("{advanced_label} {verb} usage limits faster")),
+                 is_current: is_current_model
+                     && highlight_choice
+@@ -668,7 +668,7 @@ impl ChatWidget {
+         }
+
+         let header = self.model_picker_header(vec![Line::from(
+-            format!("Select Reasoning Level for {model_label}").bold(),
++            format!("为 {model_label} 选择推理强度").bold(),
+         )]);
+
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+@@ -705,10 +705,10 @@ impl ChatWidget {
+         for effort in choices {
+             let description = match &effort {
+                 ReasoningEffortConfig::Max => {
+-                    "For difficult problems when quality matters more than speed · higher usage"
++                    "适合质量优先的复杂问题 · 用量较高"
+                 }
+                 ReasoningEffortConfig::Ultra => {
+-                    "For demanding work using multiple agents · highest usage"
++                    "适合复杂多智能体任务 · 用量最高"
+                 }
+                 _ => unreachable!("advanced choices are limited to Max and Ultra"),
+             };
+@@ -727,8 +727,8 @@ impl ChatWidget {
+         }
+
+         let header = self.model_picker_header(vec![
+-            Line::from("Advanced Reasoning".bold()),
+-            Line::from("⚠ Consumes usage limits faster".cyan()),
++            Line::from("高级推理".bold()),
++            Line::from("⚠ 消耗额度更快".cyan()),
+         ]);
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+             view_id: Some(MODEL_OPTIONS_VIEW_ID),
+diff --git a/codex-rs/tui/src/chatwidget/permission_popups.rs b/codex-rs/tui/src/chatwidget/permission_popups.rs
+index a91e85c..06083d9 100644
+--- a/codex-rs/tui/src/chatwidget/permission_popups.rs
++++ b/codex-rs/tui/src/chatwidget/permission_popups.rs
+@@ -176,7 +176,7 @@ impl ChatWidget {
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+             footer_note,
+             items,
+-            title: Some("Update Model Permissions".into()),
++            title: Some("更改模型权限".into()),
+             ..SelectionViewParams::picker()
+         });
+     }
+diff --git a/codex-rs/tui/src/chatwidget/plugin_catalog.rs b/codex-rs/tui/src/chatwidget/plugin_catalog.rs
+index 0f476af..0cebf77 100644
+--- a/codex-rs/tui/src/chatwidget/plugin_catalog.rs
++++ b/codex-rs/tui/src/chatwidget/plugin_catalog.rs
+@@ -933,7 +933,7 @@ impl ChatWidget {
+             initial_tab_id,
+             is_searchable: true,
+             search_toggle_key: Some(crate::key_hint::plain(KeyCode::Tab)),
+-            search_placeholder: Some("Type to search plugins".to_string()),
++            search_placeholder: Some("输入以搜索插件".to_string()),
+             col_width_mode: ColumnWidthMode::AutoAllRows,
+             row_display: SelectionRowDisplay::SingleLine,
+             name_column_width,
+diff --git a/codex-rs/tui/src/chatwidget/review_popups.rs b/codex-rs/tui/src/chatwidget/review_popups.rs
+index 8adc58a..2eca119 100644
+--- a/codex-rs/tui/src/chatwidget/review_popups.rs
++++ b/codex-rs/tui/src/chatwidget/review_popups.rs
+@@ -16,8 +16,8 @@ impl ChatWidget {
+         let mut items: Vec<SelectionItem> = Vec::new();
+
+         items.push(SelectionItem {
+-            name: "Review against a base branch".to_string(),
+-            description: Some("(PR Style)".into()),
++            name: "对照基准分支审查".to_string(),
++            description: Some("（按 PR 方式）".into()),
+             actions: vec![Box::new({
+                 let cwd = self.config.cwd.to_path_buf();
+                 move |tx| {
+@@ -30,7 +30,7 @@ impl ChatWidget {
+         });
+
+         items.push(SelectionItem {
+-            name: "Review uncommitted changes".to_string(),
++            name: "审查未提交的改动".to_string(),
+             actions: vec![Box::new(move |tx: &AppEventSender| {
+                 tx.review(ReviewTarget::UncommittedChanges);
+             })],
+@@ -39,7 +39,7 @@ impl ChatWidget {
+         });
+
+         items.push(SelectionItem {
+-            name: "Review a commit".to_string(),
++            name: "审查提交".to_string(),
+             actions: vec![Box::new({
+                 let cwd = self.config.cwd.to_path_buf();
+                 move |tx| {
+@@ -52,7 +52,7 @@ impl ChatWidget {
+         });
+
+         items.push(SelectionItem {
+-            name: "Custom review instructions".to_string(),
++            name: "自定义审查指令".to_string(),
+             actions: vec![Box::new(move |tx| {
+                 tx.send(AppEvent::OpenReviewCustomPrompt);
+             })],
+@@ -62,7 +62,7 @@ impl ChatWidget {
+         });
+
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+-            title: Some("Select a review preset".into()),
++            title: Some("选择审查方式".into()),
+             items,
+             ..SelectionViewParams::picker()
+         });
+@@ -92,11 +92,11 @@ impl ChatWidget {
+
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+             picker_surface: PickerSurface::Panel,
+-            title: Some("Select a base branch".to_string()),
++            title: Some("选择基准分支".to_string()),
+             subtitle: Some(format!("Current branch: {current_branch}")),
+             items,
+             is_searchable: true,
+-            search_placeholder: Some("Type to search branches".to_string()),
++            search_placeholder: Some("输入以搜索分支".to_string()),
+             ..Default::default()
+         });
+     }
+@@ -129,10 +129,10 @@ impl ChatWidget {
+
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+             picker_surface: PickerSurface::Panel,
+-            title: Some("Select a commit to review".into()),
++            title: Some("选择要审查的提交".into()),
+             items,
+             is_searchable: true,
+-            search_placeholder: Some("Type to search commits".to_string()),
++            search_placeholder: Some("输入以搜索提交".to_string()),
+             ..Default::default()
+         });
+     }
+@@ -140,8 +140,8 @@ impl ChatWidget {
+     pub(crate) fn show_review_custom_prompt(&mut self) {
+         let tx = self.app_event_tx.clone();
+         let view = CustomPromptView::new(
+-            "Custom review instructions".to_string(),
+-            "Type instructions and press Enter".to_string(),
++            "自定义审查指令".to_string(),
++            "输入指令后按回车".to_string(),
+             /*initial_text*/ String::new(),
+             /*context_label*/ None,
+             Box::new(move |prompt: String| {
+diff --git a/codex-rs/tui/src/chatwidget/settings.rs b/codex-rs/tui/src/chatwidget/settings.rs
+index eb3c3e2..ebbccb9 100644
+--- a/codex-rs/tui/src/chatwidget/settings.rs
++++ b/codex-rs/tui/src/chatwidget/settings.rs
+@@ -75,14 +75,14 @@ impl ChatWidget {
+         if self.model_requires_daybreak(&model) {
+             Some("Daybreak is required for this model")
+         } else if self.daybreak_enabled {
+-            Some("Disable broader access for cybersecurity work")
++            Some("关闭网络安全任务的扩展权限")
+         } else if !self.daybreak_account_eligible() {
+             None
+         } else {
+             match crate::daybreak::availability(self.model_catalog.models()) {
+-                Some(true) => Some("Enable broader access for cybersecurity work"),
+-                Some(false) => Some("Learn about broader access for cybersecurity work"),
+-                None => Some("Manage broader access for cybersecurity work"),
++                Some(true) => Some("启用网络安全任务的扩展权限"),
++                Some(false) => Some("了解网络安全任务的扩展权限"),
++                None => Some("管理网络安全任务的扩展权限"),
+             }
+         }
+     }
+diff --git a/codex-rs/tui/src/chatwidget/transcript_export.rs b/codex-rs/tui/src/chatwidget/transcript_export.rs
+index 7c0ecc8..b8cf6ad 100644
+--- a/codex-rs/tui/src/chatwidget/transcript_export.rs
++++ b/codex-rs/tui/src/chatwidget/transcript_export.rs
+@@ -17,7 +17,7 @@ impl ChatWidget {
+             footer_hint: Some(picker_hint_line_for_keymap(&self.bottom_pane.list_keymap())),
+             items: vec![
+                 SelectionItem {
+-                    name: "Copy to clipboard".to_string(),
++                    name: "复制到剪贴板".to_string(),
+                     description: Some("Copy the complete Markdown transcript".to_string()),
+                     is_disabled: cfg!(target_os = "android"),
+                     actions: vec![Box::new(|tx| {
+diff --git a/codex-rs/tui/src/chatwidget/usage.rs b/codex-rs/tui/src/chatwidget/usage.rs
+index 7d1f420..77b4775 100644
+--- a/codex-rs/tui/src/chatwidget/usage.rs
++++ b/codex-rs/tui/src/chatwidget/usage.rs
+@@ -103,8 +103,8 @@ impl ChatWidget {
+         self.pending_rate_limit_reset_request_id = Some(request_id);
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+             view_id: Some(RATE_LIMIT_RESET_VIEW_ID),
+-            title: Some("Usage limit resets".to_string()),
+-            subtitle: Some("Checking your available resets...".to_string()),
++            title: Some("用量限额重置".to_string()),
++            subtitle: Some("正在检查可用重置次数…".to_string()),
+             items: vec![SelectionItem {
+                 name: "Loading...".to_string(),
+                 is_disabled: true,
+@@ -139,14 +139,14 @@ impl ChatWidget {
+                     self.rate_limit_reset_picker_params(request_id, &response)
+                 } else {
+                     Self::rate_limit_reset_message_params(
+-                        "You don't have any usage limit resets available.",
++                        "你没有可用的用量重置次数",
+                     )
+                 };
+                 self.available_rate_limit_reset_credits = Some(available_count);
+                 params
+             }
+             Err(_) => {
+-                Self::reset_refresh_params("Couldn't load usage limit resets. Please try again.")
++                Self::reset_refresh_params("无法加载用量重置次数，请重试")
+             }
+         };
+         let replaced = self
+@@ -202,7 +202,7 @@ impl ChatWidget {
+         });
+         SelectionViewParams {
+             view_id: Some(RATE_LIMIT_RESET_VIEW_ID),
+-            title: Some("Usage limit resets".to_string()),
++            title: Some("用量限额重置".to_string()),
+             subtitle: Some(format!(
+                 "{} {} available.",
+                 reset_credits.available_count,
+@@ -290,7 +290,7 @@ impl ChatWidget {
+     fn rate_limit_reset_message_params(message: &str) -> SelectionViewParams {
+         SelectionViewParams {
+             view_id: Some(RATE_LIMIT_RESET_VIEW_ID),
+-            title: Some("Usage limit resets".to_string()),
++            title: Some("用量限额重置".to_string()),
+             subtitle: Some(message.to_string()),
+             items: vec![SelectionItem {
+                 name: "Close".to_string(),
+@@ -304,7 +304,7 @@ impl ChatWidget {
+     fn reset_refresh_params(message: &str) -> SelectionViewParams {
+         SelectionViewParams {
+             view_id: Some(RATE_LIMIT_RESET_VIEW_ID),
+-            title: Some("Usage limit resets".to_string()),
++            title: Some("用量限额重置".to_string()),
+             subtitle: Some(message.to_string()),
+             items: vec![
+                 SelectionItem {
+@@ -337,8 +337,8 @@ impl ChatWidget {
+             .dismiss_view_by_id(RATE_LIMIT_RESET_VIEW_ID);
+         self.bottom_pane.show_selection_view(SelectionViewParams {
+             view_id: Some(RATE_LIMIT_RESET_VIEW_ID),
+-            title: Some("Usage limit resets".to_string()),
+-            subtitle: Some("Resetting your usage...".to_string()),
++            title: Some("用量限额重置".to_string()),
++            subtitle: Some("正在重置用量…".to_string()),
+             items: vec![SelectionItem {
+                 name: "Using a reset...".to_string(),
+                 is_disabled: true,
+@@ -378,18 +378,18 @@ impl ChatWidget {
+                 self.pending_rate_limit_reset_request_id = None;
+                 let message = match response.outcome {
+                     ConsumeAccountRateLimitResetCreditOutcome::NothingToReset => {
+-                        "Your usage does not need a reset right now."
++                        "当前用量无需重置"
+                     }
+                     ConsumeAccountRateLimitResetCreditOutcome::NoCredit if credit_id.is_some() => {
+                         self.available_rate_limit_reset_credits = None;
+                         self.replace_rate_limit_reset_popup(Self::reset_refresh_params(
+-                            "That reset is no longer available. Refresh to see your current resets.",
++                            "该次重置已不可用，请刷新查看当前重置次数",
+                         ));
+                         return false;
+                     }
+                     ConsumeAccountRateLimitResetCreditOutcome::NoCredit => {
+                         self.available_rate_limit_reset_credits = Some(0);
+-                        "No usage limit resets are available."
++                        "暂无可用重置次数"
+                     }
+                     ConsumeAccountRateLimitResetCreditOutcome::Reset
+                     | ConsumeAccountRateLimitResetCreditOutcome::AlreadyRedeemed => unreachable!(),
+@@ -402,8 +402,8 @@ impl ChatWidget {
+                 self.pending_rate_limit_reset_idempotency_key = Some(idempotency_key.clone());
+                 self.replace_rate_limit_reset_popup(SelectionViewParams {
+                     view_id: Some(RATE_LIMIT_RESET_VIEW_ID),
+-                    title: Some("Usage limit resets".to_string()),
+-                    subtitle: Some("Couldn't reset usage. Please try again.".to_string()),
++                    title: Some("用量限额重置".to_string()),
++                    subtitle: Some("无法重置用量，请重试".to_string()),
+                     items: vec![
+                         SelectionItem {
+                             name: "Try again".to_string(),
+@@ -461,10 +461,10 @@ impl ChatWidget {
+     fn rate_limit_reset_success_loading_params() -> SelectionViewParams {
+         SelectionViewParams {
+             view_id: Some(RATE_LIMIT_RESET_VIEW_ID),
+-            title: Some("Usage limit resets".to_string()),
+-            subtitle: Some("Usage reset. Checking your remaining resets...".to_string()),
++            title: Some("用量限额重置".to_string()),
++            subtitle: Some("用量已重置，正在检查剩余次数".to_string()),
+             items: vec![SelectionItem {
+-                name: "Refreshing...".to_string(),
++                name: "刷新中…".to_string(),
+                 is_disabled: true,
+                 ..Default::default()
+             }],
+diff --git a/codex-rs/tui/src/config_panel/render.rs b/codex-rs/tui/src/config_panel/render.rs
+index a957170..d5380a0 100644
+--- a/codex-rs/tui/src/config_panel/render.rs
++++ b/codex-rs/tui/src/config_panel/render.rs
+@@ -494,7 +494,7 @@ fn setting_item(
+         &accept_label
+             .map(|label| ("enter".to_string(), label.to_string()))
+             .into_iter()
+-            .chain([("esc".to_string(), "clear search".to_string())])
++            .chain([("esc".to_string(), "清除搜索".to_string())])
+             .collect::<Vec<_>>(),
+     );
+     let description = match context {
+@@ -555,7 +555,7 @@ pub(super) fn picker(
+         footer_hint: Some(hint(&keymap, search_hint, /*accept_label*/ None)),
+         is_searchable: true,
+         search_mode: SearchMode::OnDemand(search),
+-        search_placeholder: Some("Type to search settings".to_string()),
++        search_placeholder: Some("输入以搜索设置".to_string()),
+         search_items: settings
+             .iter()
+             .map(|setting| setting_item(setting, &keymap, search_hint, SettingItemContext::Search))
+diff --git a/codex-rs/tui/src/keymap_setup/capture.rs b/codex-rs/tui/src/keymap_setup/capture.rs
+index 03222ef..5553145 100644
+--- a/codex-rs/tui/src/keymap_setup/capture.rs
++++ b/codex-rs/tui/src/keymap_setup/capture.rs
+@@ -72,7 +72,7 @@ impl KeymapCaptureView {
+     fn lines(&self, width: u16) -> Vec<Line<'static>> {
+         let wrap_width = usize::from(width.max(1));
+         let header = vec![
+-            Line::from("Remap Shortcut".bold()),
++            Line::from("重新绑定快捷键".bold()),
+             Line::from(vec![
+                 "Action: ".dim(),
+                 self.label.clone().into(),
+@@ -87,9 +87,9 @@ impl KeymapCaptureView {
+         let mut lines = word_wrap_lines(&header, wrap_width);
+
+         let instructions = match (self.capture_mode, self.first_stroke.as_deref()) {
+-            (KeymapCaptureMode::SingleKey, _) => "Press the new key now. Esc cancels.".to_string(),
++            (KeymapCaptureMode::SingleKey, _) => "按下新快捷键，Esc 取消".to_string(),
+             (KeymapCaptureMode::Chord, None) => {
+-                "Press the first key, then the second. Esc cancels.".to_string()
++                "依次按下第一个和第二个键，Esc 取消".to_string()
+             }
+             (KeymapCaptureMode::Chord, Some(first)) => {
+                 format!("First key: {first}. Press the second key. Esc cancels.")
+diff --git a/codex-rs/tui/src/keymap_setup/picker.rs b/codex-rs/tui/src/keymap_setup/picker.rs
+index 975a06c..2eaa05d 100644
+--- a/codex-rs/tui/src/keymap_setup/picker.rs
++++ b/codex-rs/tui/src/keymap_setup/picker.rs
+@@ -308,7 +308,7 @@ fn build_keymap_picker_params_for_action(
+         tabs,
+         initial_tab_id: Some(KEYMAP_ALL_TAB_ID.to_string()),
+         is_searchable: true,
+-        search_placeholder: Some("Type to search shortcuts".to_string()),
++        search_placeholder: Some("输入以搜索快捷键".to_string()),
+         col_width_mode: ColumnWidthMode::AutoAllRows,
+         row_display: SelectionRowDisplay::SingleLine,
+         name_column_width,
+diff --git a/codex-rs/tui/src/onboarding/auth.rs b/codex-rs/tui/src/onboarding/auth.rs
+index ecd87a7..2313299 100644
+--- a/codex-rs/tui/src/onboarding/auth.rs
++++ b/codex-rs/tui/src/onboarding/auth.rs
+@@ -553,16 +553,16 @@ impl AuthModeWidget {
+             vec!["  Sign in another way".into(), "".into()]
+         } else if self.bedrock_setup_enabled || self.gcp_setup_enabled || self.gateway_setup_enabled
+         {
+-            vec!["  Choose how you want to use Codex.".into(), "".into()]
++            vec!["  选择 Codex 使用方式".into(), "".into()]
+         } else {
+             vec![
+                 Line::from(vec![
+                     "  ".into(),
+-                    "Sign in with ChatGPT to use Codex as part of your paid plan".into(),
++                    "登录 ChatGPT，通过付费套餐使用 Codex".into(),
+                 ]),
+                 Line::from(vec![
+                     "  ".into(),
+-                    "or connect an API key for usage-based billing".into(),
++                    "或使用 API 密钥，按用量付费".into(),
+                 ]),
+                 "".into(),
+             ]
+@@ -603,9 +603,9 @@ impl AuthModeWidget {
+         let chatgpt_description = if !self.is_chatgpt_login_allowed() {
+             "ChatGPT login is disabled"
+         } else {
+-            "Usage included with Plus, Pro, Business, and Enterprise plans"
++            "Plus、Pro、Business 和 Enterprise 套餐包含用量"
+         };
+-        let device_code_description = "Sign in from another device with a one-time code";
++        let device_code_description = "用一次性代码在另一台设备上登录";
+
+         for (idx, option) in self.displayed_sign_in_options().into_iter().enumerate() {
+             match option {
+@@ -613,14 +613,14 @@ impl AuthModeWidget {
+                     lines.extend(create_mode_item(
+                         idx,
+                         option,
+-                        "Sign in another way",
++                        "其他登录方式",
+                         if self.bedrock_setup_enabled
+                             || self.gcp_setup_enabled
+                             || self.gateway_setup_enabled
+                         {
+-                            "Use an API key or another provider"
++                            "用 API 密钥或其他提供方"
+                         } else {
+-                            "Use an OpenAI API key"
++                            "用 OpenAI API 密钥"
+                         },
+                     ));
+                 }
+@@ -628,7 +628,7 @@ impl AuthModeWidget {
+                     lines.extend(create_mode_item(
+                         idx,
+                         option,
+-                        "Sign in with ChatGPT",
++                        "登录 ChatGPT",
+                         chatgpt_description,
+                     ));
+                 }
+@@ -636,7 +636,7 @@ impl AuthModeWidget {
+                     lines.extend(create_mode_item(
+                         idx,
+                         option,
+-                        "Sign in with Device Code",
++                        "使用设备码登录",
+                         device_code_description,
+                     ));
+                 }
+@@ -644,8 +644,8 @@ impl AuthModeWidget {
+                     lines.extend(create_mode_item(
+                         idx,
+                         option,
+-                        "Use an OpenAI API key",
+-                        "Pay for what you use",
++                        "用 OpenAI API 密钥",
++                        "按用量付费",
+                     ));
+                 }
+                 SignInOption::Bedrock => {
+@@ -688,13 +688,13 @@ impl AuthModeWidget {
+         lines.push(Line::from(vec![
+             "  Press ".dim(),
+             self.confirm_binding().into(),
+-            " to continue".dim(),
++            " 继续".dim(),
+         ]));
+         if self.highlighted_mode.is_alternative() {
+             lines.push(Line::from(vec![
+                 "  Press ".dim(),
+                 self.cancel_binding().into(),
+-                " to go back".dim(),
++                " 返回".dim(),
+             ]));
+         }
+         if let Some(err) = self.error_message() {
+@@ -754,7 +754,7 @@ impl AuthModeWidget {
+                 "  On a remote or headless machine? Press ".into(),
+                 self.cancel_binding().into(),
+                 " and choose ".into(),
+-                "Sign in with Device Code".cyan(),
++                "使用设备码登录".cyan(),
+                 ".".into(),
+             ]));
+             lines.push("".into());
+@@ -766,7 +766,7 @@ impl AuthModeWidget {
+         lines.push(Line::from(vec![
+             "  Press ".dim(),
+             self.cancel_binding().into(),
+-            " to cancel".dim(),
++            " 取消".dim(),
+         ]));
+         Paragraph::new(lines)
+             .wrap(Wrap { trim: false })
+@@ -804,9 +804,9 @@ impl AuthModeWidget {
+             "  You're in control".into(),
+             docs_line,
+             "".into(),
+-            "  Codex can make mistakes".into(),
++            "  Codex 可能会出错".into(),
+             HyperlinkLine::new(
+-                "  Review the code it writes and commands it runs"
++                "  请检查它编写的代码和运行的命令"
+                     .dim()
+                     .into(),
+             ),
+@@ -817,7 +817,7 @@ impl AuthModeWidget {
+             HyperlinkLine::new(Line::from(vec![
+                 "  Press ".fg(Color::Cyan),
+                 self.confirm_binding().into(),
+-                " to continue".fg(Color::Cyan),
++                " 继续".fg(Color::Cyan),
+             ])),
+         ];
+
+@@ -865,7 +865,7 @@ impl AuthModeWidget {
+                 "Use your own OpenAI API key for usage-based billing".bold(),
+             ]),
+             "".into(),
+-            "  Paste or type your API key below.".into(),
++            "  请粘贴或输入 API 密钥".into(),
+             "".into(),
+         ];
+         if state.prepopulated_from_env {
+@@ -906,7 +906,7 @@ impl AuthModeWidget {
+             Line::from(vec![
+                 "  Press ".dim(),
+                 self.cancel_binding().into(),
+-                " to go back".dim(),
++                " 返回".dim(),
+             ]),
+         ];
+         if let Some(error) = self.error_message() {
+diff --git a/codex-rs/tui/src/onboarding/welcome.rs b/codex-rs/tui/src/onboarding/welcome.rs
+index 127cdfb..d8a4185 100644
+--- a/codex-rs/tui/src/onboarding/welcome.rs
++++ b/codex-rs/tui/src/onboarding/welcome.rs
+@@ -132,9 +132,9 @@ impl WidgetRef for &WelcomeWidget {
+         let mut lines: Vec<Line> = vec![Line::default(); usize::from(logo_rows)];
+         lines.push(Line::from(vec![
+             "  ".into(),
+-            "Welcome to ".into(),
++            "欢迎使用 ".into(),
+             "Codex".bold(),
+-            ", OpenAI's command-line coding agent".into(),
++            "，OpenAI 的命令行编程助手".into(),
+         ]));
+
+         Paragraph::new(lines)
+diff --git a/codex-rs/tui/src/resume_picker.rs b/codex-rs/tui/src/resume_picker.rs
+index 967ff91..633a1ee 100644
+--- a/codex-rs/tui/src/resume_picker.rs
++++ b/codex-rs/tui/src/resume_picker.rs
+@@ -168,8 +168,8 @@ pub enum SessionPickerLaunchContext {
+ impl SessionPickerAction {
+     fn title(self) -> &'static str {
+         match self {
+-            SessionPickerAction::Resume => "Resume a previous session",
+-            SessionPickerAction::Fork => "Fork a previous session",
++            SessionPickerAction::Resume => "恢复先前的会话",
++            SessionPickerAction::Fork => "从旧会话建分支",
+         }
+     }
+
+@@ -2063,7 +2063,7 @@ impl PickerState {
+                         self.chord_matcher.cancel();
+                         self.pending_transcript_open = None;
+                         self.transcript_loading_frame_shown = false;
+-                        self.inline_error = Some("Could not load transcript preview".to_string());
++                        self.inline_error = Some("无法加载会话预览".to_string());
+                     }
+                 }
+                 self.request_frame();
+@@ -2723,7 +2723,7 @@ fn search_line(state: &PickerState, width: u16) -> Line<'_> {
+         return Line::from(truncate_text(error, usize::from(width)).red());
+     }
+     if state.query.is_empty() {
+-        "Type to search".set_style(secondary_text_style()).into()
++        "输入搜索".set_style(secondary_text_style()).into()
+     } else {
+         truncate_text(&format!("Search: {}", state.query), usize::from(width)).into()
+     }
+@@ -3035,18 +3035,18 @@ fn footer_hint_lines(state: &PickerState, width: u16) -> Vec<Line<'static>> {
+     };
+     let (esc_label, esc_compact_label) = if state.query.is_empty() {
+         match state.launch_context {
+-            SessionPickerLaunchContext::Startup => ("start new", "new"),
++            SessionPickerLaunchContext::Startup => ("新会话", "new"),
+             SessionPickerLaunchContext::ExistingSession { .. } => ("exit", "exit"),
+         }
+     } else {
+-        ("clear search", "clear")
++        ("清除搜索", "clear")
+     };
+     let ctrl_c_label = match state.launch_context {
+         SessionPickerLaunchContext::Startup => "quit",
+         SessionPickerLaunchContext::ExistingSession { .. } => "exit",
+     };
+     let density_label = match state.density {
+-        SessionListDensity::Comfortable => "dense view",
++        SessionListDensity::Comfortable => "紧凑",
+         SessionListDensity::Dense => "comfortable view",
+     };
+     let density_compact_label = match state.density {
+@@ -3087,7 +3087,7 @@ fn footer_hint_lines(state: &PickerState, width: u16) -> Vec<Line<'static>> {
+         },
+         PickerFooterHint {
+             key: "tab".to_string(),
+-            wide_label: String::from("focus sort/filter"),
++            wide_label: String::from("排序与筛选"),
+             compact_label: String::from("focus"),
+             priority: 7,
+         },
+@@ -3101,7 +3101,7 @@ fn footer_hint_lines(state: &PickerState, width: u16) -> Vec<Line<'static>> {
+     if !option_keys.is_empty() {
+         first_row_hints.push(PickerFooterHint {
+             key: option_keys,
+-            wide_label: String::from("change option"),
++            wide_label: String::from("更改选项"),
+             compact_label: String::from("option"),
+             priority: 8,
+         });
+@@ -3373,7 +3373,7 @@ fn render_list(frame: &mut crate::custom_terminal::Frame, area: Rect, state: &Pi
+     if state.pagination.is_loading() && y < content_area.y.saturating_add(content_area.height) {
+         let loading_line: Line = vec![
+             "  ".into(),
+-            "Loading older sessions…"
++            "加载更早的会话…"
+                 .set_style(secondary_text_style())
+                 .italic(),
+         ]
+@@ -3896,7 +3896,7 @@ fn render_transcript_preview_lines(
+             vec![
+                 vec![
+                     "  │ ".set_style(secondary_text_style()),
+-                    "Loading recent transcript..."
++                    "加载近期会话记录…"
+                         .set_style(secondary_text_style())
+                         .italic(),
+                 ]
+@@ -3906,7 +3906,7 @@ fn render_transcript_preview_lines(
+         Some(TranscriptPreviewState::Failed) => vec![
+             vec![
+                 "  │ ".set_style(secondary_text_style()),
+-                "Could not load transcript preview"
++                "无法加载会话预览"
+                     .set_style(crate::style::status_style(
+                         crate::style::StatusTone::Failure,
+                     ))
+@@ -3987,7 +3987,7 @@ fn render_conversation_preview_lines(
+         return vec![
+             vec![
+                 "  └ ".set_style(secondary_text_style()),
+-                "No transcript preview available"
++                "暂无会话预览"
+                     .set_style(secondary_text_style())
+                     .italic(),
+             ]
+@@ -4191,7 +4191,7 @@ fn format_timestamp(ts: DateTime<Utc>, clock_format: ClockFormat) -> String {
+
+ pub(crate) fn loading_sessions_line() -> Line<'static> {
+     Line::from(
+-        "Loading sessions…"
++        "加载会话…"
+             .set_style(secondary_text_style())
+             .italic(),
+     )
+@@ -4202,7 +4202,7 @@ fn render_empty_state_line(state: &PickerState) -> Line<'static> {
+         if state.search_state.is_active()
+             || (state.pagination.is_loading() && state.pagination.next_cursor.is_some())
+         {
+-            return vec!["Searching…".set_style(secondary_text_style()).italic()].into();
++            return vec!["搜索中…".set_style(secondary_text_style()).italic()].into();
+         }
+         if state.pagination.reached_scan_cap {
+             let msg = format!(
+@@ -4212,7 +4212,7 @@ fn render_empty_state_line(state: &PickerState) -> Line<'static> {
+             return vec![Span::from(msg).set_style(secondary_text_style()).italic()].into();
+         }
+         return vec![
+-            "No results for your search"
++            "没有匹配的结果"
+                 .set_style(secondary_text_style())
+                 .italic(),
+         ]
+@@ -4224,14 +4224,14 @@ fn render_empty_state_line(state: &PickerState) -> Line<'static> {
+             return loading_sessions_line();
+         }
+         return vec![
+-            "Loading older sessions…"
++            "加载更早的会话…"
+                 .set_style(secondary_text_style())
+                 .italic(),
+         ]
+         .into();
+     }
+
+-    vec!["No sessions yet".set_style(secondary_text_style()).italic()].into()
++    vec!["暂无会话".set_style(secondary_text_style()).italic()].into()
+ }
+
+ #[cfg(test)]
+diff --git a/codex-rs/tui/src/slash_command.rs b/codex-rs/tui/src/slash_command.rs
+index 5abfb9a..87066b5 100644
+--- a/codex-rs/tui/src/slash_command.rs
++++ b/codex-rs/tui/src/slash_command.rs
+@@ -96,76 +96,76 @@ impl SlashCommand {
+     /// User-visible description shown in the popup.
+     pub fn description(self) -> &'static str {
+         match self {
+-            SlashCommand::Config => "configure Codex preferences",
+-            SlashCommand::Feedback => "send logs to maintainers or save a ZIP",
+-            SlashCommand::New => "start a new chat during a conversation",
+-            SlashCommand::Init => "create an AGENTS.md file with instructions for Codex",
+-            SlashCommand::Compact => "summarize conversation to prevent hitting the context limit",
+-            SlashCommand::Recap => "summarize the current conversation now",
+-            SlashCommand::Review => "review my current changes and find issues",
+-            SlashCommand::Rename => "rename the current thread",
+-            SlashCommand::Resume => "resume a saved chat",
+-            SlashCommand::Archive => "archive this session",
+-            SlashCommand::Delete => "permanently delete this session",
+-            SlashCommand::Clear => "clear the terminal and start a new chat",
+-            SlashCommand::Fork => "fork the current chat",
+-            SlashCommand::Worktree => "start or continue a conversation in a new worktree",
+-            SlashCommand::App => "continue this session in the Desktop app",
+-            SlashCommand::Quit | SlashCommand::Exit => "exit Codex",
+-            SlashCommand::Copy => "copy the last response or part of it",
+-            SlashCommand::Export => "export the conversation as markdown",
+-            SlashCommand::Raw => "toggle raw scrollback mode for copy-friendly terminal selection",
+-            SlashCommand::Tui => "choose the TUI mode for the next launch",
+-            SlashCommand::Diff => "show git diff (including untracked files)",
+-            SlashCommand::Mention => "mention a file",
+-            SlashCommand::Skills => "use skills to improve how Codex performs specific tasks",
+-            SlashCommand::Import => "import setup, this project, and recent chats from Claude Code",
+-            SlashCommand::Hooks => "view and manage lifecycle hooks",
+-            SlashCommand::Daemon => "Manage the local background server",
+-            SlashCommand::Rc => "manage remote control for the local background server",
+-            SlashCommand::Warnings => "view retained warnings and diagnostic details",
+-            SlashCommand::Status => "show current session configuration and token usage",
+-            SlashCommand::Cd => "change the current working directory",
+-            SlashCommand::Pwd => "show the current working directory",
+-            SlashCommand::Usage => "view account usage or use a usage limit reset",
+-            SlashCommand::DebugConfig => "show config layers and requirement sources for debugging",
+-            SlashCommand::Title => "configure which items appear in the terminal title",
+-            SlashCommand::Statusline => "configure which items appear in the status line",
+-            SlashCommand::Theme => "choose a syntax highlighting theme",
+-            SlashCommand::Pets => "choose or hide the terminal pet",
+-            SlashCommand::Ps => "list background terminals",
+-            SlashCommand::Stop => "stop all background terminals",
+-            SlashCommand::MemoryDrop => "DO NOT USE",
+-            SlashCommand::MemoryUpdate => "DO NOT USE",
+-            SlashCommand::Model => "choose what model and reasoning effort to use",
+-            SlashCommand::Presets => "run or save reusable prompts and slash commands",
+-            SlashCommand::Daybreak => "turn Daybreak on or off",
++            SlashCommand::Config => "配置 Codex 偏好设置",
++            SlashCommand::Feedback => "发送日志给维护者或保存 ZIP",
++            SlashCommand::New => "新建对话",
++            SlashCommand::Init => "创建 AGENTS.md 文件并写入 Codex 项目指令",
++            SlashCommand::Compact => "摘要压缩对话，避免超出上下文限制",
++            SlashCommand::Recap => "立即生成当前对话摘要",
++            SlashCommand::Review => "审查当前改动并查找问题",
++            SlashCommand::Rename => "重命名当前会话",
++            SlashCommand::Resume => "恢复已存会话",
++            SlashCommand::Archive => "归档本会话",
++            SlashCommand::Delete => "永久删除当前会话",
++            SlashCommand::Clear => "清空终端并开始新对话",
++            SlashCommand::Fork => "创建会话分支",
++            SlashCommand::Worktree => "在新工作树中开始或继续对话",
++            SlashCommand::App => "在桌面应用中继续本次会话",
++            SlashCommand::Quit | SlashCommand::Exit => "退出 Codex",
++            SlashCommand::Copy => "复制上条回复的全部或部分",
++            SlashCommand::Export => "导出对话为 Markdown 文件",
++            SlashCommand::Raw => "切换原始回滚模式，方便在终端中选取和复制",
++            SlashCommand::Tui => "选择下次启动的终端模式",
++            SlashCommand::Diff => "查看 Git 差异及未跟踪文件",
++            SlashCommand::Mention => "引用文件",
++            SlashCommand::Skills => "用技能提升 Codex 处理特定任务的能力",
++            SlashCommand::Import => "从 Claude Code 导入配置、当前项目和近期对话",
++            SlashCommand::Hooks => "管理生命周期钩子",
++            SlashCommand::Daemon => "管理本地后台服务",
++            SlashCommand::Rc => "管理本地后台服务的远程控制功能",
++            SlashCommand::Warnings => "查看已保留的警告与诊断详情",
++            SlashCommand::Status => "查看当前会话配置与 Token 用量",
++            SlashCommand::Cd => "更改当前工作目录",
++            SlashCommand::Pwd => "查看当前工作目录",
++            SlashCommand::Usage => "查看账户用量或使用重置次数",
++            SlashCommand::DebugConfig => "查看配置层级与约束来源以便调试",
++            SlashCommand::Title => "配置终端标题中显示的项目",
++            SlashCommand::Statusline => "配置状态栏中显示的项目",
++            SlashCommand::Theme => "选择语法高亮主题",
++            SlashCommand::Pets => "选择或隐藏终端宠物",
++            SlashCommand::Ps => "列出后台终端",
++            SlashCommand::Stop => "停止所有后台终端",
++            SlashCommand::MemoryDrop => "勿用",
++            SlashCommand::MemoryUpdate => "勿用",
++            SlashCommand::Model => "选择模型和推理强度",
++            SlashCommand::Presets => "运行或保存常用提示词和斜杠命令",
++            SlashCommand::Daybreak => "开关 Daybreak",
+             SlashCommand::Ide => {
+-                "include current selection, open files, and other context from your IDE"
++                "附带 IDE 中选中的内容、打开的文件等上下文"
+             }
+-            SlashCommand::Plan => "switch to Plan mode",
+-            SlashCommand::Voice => "start or stop voice; use /voice settings to choose a voice",
+-            SlashCommand::Persistent => "enable persistent mode",
+-            SlashCommand::Goal => "set or view the goal for a long-running task",
+-            SlashCommand::Dot => "open your Dot conversation",
+-            SlashCommand::Agents => "open the agent command center",
+-            SlashCommand::MultiAgents => "switch between this session's subagents",
+-            SlashCommand::Side | SlashCommand::Btw => "start a side conversation",
+-            SlashCommand::Permissions => "choose what Codex is allowed to do",
+-            SlashCommand::Keymap => "remap TUI shortcuts",
+-            SlashCommand::Vim => "toggle Vim mode for the composer",
+-            SlashCommand::ElevateSandbox => "set up elevated agent sandbox",
+-            SlashCommand::Experimental => "toggle experimental features",
+-            SlashCommand::AutoReview => "approve one retry of a recent auto-review denial",
+-            SlashCommand::Memories => "configure memory use and generation",
++            SlashCommand::Plan => "切换到计划模式",
++            SlashCommand::Voice => "开关语音，用 /voice settings 选择声音",
++            SlashCommand::Persistent => "启用持久模式",
++            SlashCommand::Goal => "设置或查看长期任务的目标",
++            SlashCommand::Dot => "打开 Dot 对话",
++            SlashCommand::Agents => "打开智能体控制中心",
++            SlashCommand::MultiAgents => "切换本次会话的子智能体",
++            SlashCommand::Side | SlashCommand::Btw => "开始旁支对话",
++            SlashCommand::Permissions => "设置 Codex 的操作权限",
++            SlashCommand::Keymap => "重新绑定界面快捷键",
++            SlashCommand::Vim => "开关输入框的 Vim 模式",
++            SlashCommand::ElevateSandbox => "设置提权沙箱",
++            SlashCommand::Experimental => "开关实验性功能",
++            SlashCommand::AutoReview => "批准被自动审查拒绝的操作重试一次",
++            SlashCommand::Memories => "配置记忆的使用和生成",
+             SlashCommand::Mcp => {
+-                "list MCP tools; /mcp verbose or /mcp login <name> [--environment <id>]"
++                "列出 MCP 工具，可用 /mcp verbose 或 /mcp login <name> [--environment <id>]"
+             }
+-            SlashCommand::Apps => "manage apps",
+-            SlashCommand::Plugins => "browse plugins",
+-            SlashCommand::Logout => "log out of Codex",
+-            SlashCommand::Rollout => "print the rollout file path",
+-            SlashCommand::TestApproval => "test approval request",
++            SlashCommand::Apps => "管理应用",
++            SlashCommand::Plugins => "浏览插件",
++            SlashCommand::Logout => "退出 Codex 登录",
++            SlashCommand::Rollout => "显示会话记录路径",
++            SlashCommand::TestApproval => "测试审批请求",
+         }
+     }
+
+diff --git a/codex-rs/tui/src/status_indicator_widget.rs b/codex-rs/tui/src/status_indicator_widget.rs
+index e3675ff..8b37e04 100644
+--- a/codex-rs/tui/src/status_indicator_widget.rs
++++ b/codex-rs/tui/src/status_indicator_widget.rs
+@@ -327,7 +327,7 @@ impl StatusIndicator<'_> {
+         {
+             spans.push(format!("({pretty_elapsed} • ").dim());
+             spans.extend(interrupt_binding.spans());
+-            spans.push(" to interrupt)".dim());
++            spans.push(" 中断)".dim());
+         } else {
+             spans.push(format!("({pretty_elapsed})").dim());
+         }
+diff --git a/codex-rs/tui/src/theme_picker.rs b/codex-rs/tui/src/theme_picker.rs
+index 50dec0b..78cc89b 100644
+--- a/codex-rs/tui/src/theme_picker.rs
++++ b/codex-rs/tui/src/theme_picker.rs
+@@ -135,7 +135,7 @@ const WIDE_PREVIEW_LEFT_INSET: u16 = 2;
+ /// Minimum frame padding used for vertically centered wide preview.
+ const PREVIEW_FRAME_PADDING: u16 = 1;
+
+-const PREVIEW_FALLBACK_SUBTITLE: &str = "Move up/down to live preview themes";
++const PREVIEW_FALLBACK_SUBTITLE: &str = "上下移动可实时预览主题";
+
+ /// Side-by-side preview: syntax-highlighted Rust diff snippet, vertically
+ /// centered with a 2-column left inset.  Fills the entire side panel height.
+@@ -389,7 +389,7 @@ pub(crate) fn build_theme_picker_params(
+     );
+     SelectionViewParams {
+         allow_input_when_disconnected: true,
+-        title: Some("Select Syntax Theme".to_string()),
++        title: Some("选择语法主题".to_string()),
+         subtitle: Some(theme_picker_subtitle(
+             codex_home_owned.as_deref(),
+             terminal_width,
+@@ -397,7 +397,7 @@ pub(crate) fn build_theme_picker_params(
+         footer_hint: Some(standard_popup_hint_line()),
+         items,
+         is_searchable: true,
+-        search_placeholder: Some("Type to filter themes...".to_string()),
++        search_placeholder: Some("输入以筛选主题".to_string()),
+         initial_selected_idx: initial_idx,
+         side_content: Box::new(ThemePreviewWideRenderable),
+         side_content_width: SideContentWidth::Half,
+diff --git a/codex-rs/tui/src/ui_consts.rs b/codex-rs/tui/src/ui_consts.rs
+index bedc899..5fd6a0f 100644
+--- a/codex-rs/tui/src/ui_consts.rs
++++ b/codex-rs/tui/src/ui_consts.rs
+@@ -11,7 +11,7 @@ pub(crate) const LIVE_PREFIX_COLS: u16 = 2;
+ pub(crate) const FOOTER_INDENT_COLS: usize = LIVE_PREFIX_COLS as usize;
+ pub(crate) fn transcript_hint() -> String {
+     format!(
+-        "{} to view transcript",
++        "{} 查看完整记录",
+         crate::key_hint::ctrl(crossterm::event::KeyCode::Char('t')).display_label()
+     )
+ }
