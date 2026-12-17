@@ -5,6 +5,12 @@
 当前中文构建为 `0.153.2-zh.1`，内置 Codex CLI `0.153.2`。安装文件通过
 GitHub Releases 分发，不使用 npm 仓库。
 
+## 已安装 Termux codex 0.178.0-1 的用户
+
+ARM64 用户可选用 [0.178.0 汉化移植](termux-0.178.0/README.md)，在本机生成独立的
+`codex-zh`，保留包管理器安装的 `codex`。这个版本也提供独立的 Rust 源码补丁。
+下面的一键安装命令仍对应上面的 Release 版本
+
 ## 一键安装或更新
 
 ```sh
